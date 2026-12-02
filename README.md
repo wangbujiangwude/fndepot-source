@@ -1,16 +1,18 @@
 # 老汪的飞牛应用源 · FnDepot 外部应用源 V2
 
-按 [EWEDLCM/FnDepot「外部应用源 V2 编写说明」](https://github.com/EWEDLCM/FnDepot) 编写，收录两个飞牛 fnOS 原生应用。**保留全部历史版本，简介统一为中文，各配 2 张真实软件界面预览图。**
+按 [EWEDLCM/FnDepot「外部应用源 V2 编写说明」](https://github.com/EWEDLCM/FnDepot) 编写，收录三个飞牛 fnOS 原生应用。**保留全部历史版本，简介统一为中文，各配 2 张真实软件界面预览图。**
 
 | appname | 应用 | 平台 | 分类 | 版本范围 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
 | `oesp-fanctl` | OESP风扇助手 | `arm` | 系统工具、硬件驱动 | `1.15` ~ `1.16`（2 版） | 2 个（`arm`） |
 | `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.0`（17 版） | 51 个（`all` / `x86` / `arm`） |
+| `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2`（1 版） | 1 个（`arm`） |
 
-合计 53 个安装包，`fnpack.json` 约 22KB。
+合计 54 个安装包，`fnpack.json` 约 24KB。
 
 - **OESP风扇助手**：为 OES Plus（Amlogic S922X）刷 fnOS 打造的 GPIO 直控温控风扇工具，仅 ARM64 / OES Plus 可用，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏。
 - **IP 动态感知**：6 类访问与扫描日志的可视化观测应用，只观测、不封禁、不改防火墙。上游同时发布 `all`、`x86`、`arm` 三个包，正好对应 V2 的架构选择顺序 `packages.[当前架构] -> packages.all`：x86 / ARM 设备优先取专用包，`all` 作为通用回退。
+- **WorkBuddy2API 面板**：把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，官方 ARM64 单文件二进制原样内置。只有 `arm` 包，x86 设备上客户端会自动隐藏；FPK 发布在独立仓库 `wb2api-panel-fnos`，图标与预览图仍随本源仓库发布。
 
 > 外部源由用户自行添加，仅在本地客户端生效；FnDepot 不对外部源的应用代码、安装包安全性或运行稳定性做审核、担保或背书。
 
@@ -68,11 +70,14 @@ fndepot-source/
 ├── assets/
 │   ├── oesp-fanctl.png              # 图标
 │   ├── ipsense.png                  # 图标
+│   ├── wb2api-panel.png             # 图标
 │   └── preview/                     # 应用预览图（每个应用 2 张）
 │       ├── oesp-fanctl-1.png
 │       ├── oesp-fanctl-2.png
 │       ├── ipsense-1.png
-│       └── ipsense-2.png
+│       ├── ipsense-2.png
+│       ├── wb2api-panel-1.png
+│       └── wb2api-panel-2.png
 └── scripts/
     ├── build_source.py              # 从 GitHub Releases 自动重建 fnpack.json
     ├── verify_source.py             # 发布前校验
@@ -81,8 +86,8 @@ fndepot-source/
 ```
 
 - **图标 / 预览图**用相对 URL（相对主 JSON 所在地址解析），随源仓库一起发布；
-- **FPK 安装包**用绝对 URL 指向上游两个项目的 GitHub Releases，不复制 FPK 到本仓库；
-- **`readme_url` / `bug_report_url`** 指向上游项目的 README 与 Issues。
+- **FPK 安装包**用绝对 URL 指向三个应用各自项目仓库的 GitHub Releases，不复制 FPK 到本仓库；
+- **`readme_url` / `bug_report_url`** 指向各应用项目仓库（FPK 发布仓库）的 README 与 Issues。
 
 ## 中文简介与预览图
 
@@ -98,8 +103,10 @@ fndepot-source/
 | `oesp-fanctl-2.png` | 运行中界面（另一状态，DDR / 硬盘温度） | 1.16 推文 `images/04-ui.png` |
 | `ipsense-1.png` | 顶部四张统计卡 + 境外来源全球地图 | 上游离线预览页渲染 |
 | `ipsense-2.png` | 访问统计与排名、五张分析卡、实时访问事件与趋势图 | 上游离线预览页渲染 |
+| `wb2api-panel-1.png` | 账号池总览（状态卡、积分到期提醒、账号卡片） | 上游 `docs/images/hero-light.webp` |
+| `wb2api-panel-2.png` | 用量分析（Token 时序图、用量明细表） | 上游 `docs/images/usage.webp` |
 
-IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带的 `tools/make_preview.py` 把**真实前端首页（`index.html` + `style.css` + `app.js`）与模拟数据**打包成离线预览页，再由本机 Chrome 无头渲染截图、按自然区块边界裁切得到。客户端最多读取前 8 张预览图，单张建议 < 2MB；本源 4 张合计约 1.9MB。
+IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带的 `tools/make_preview.py` 把**真实前端首页（`index.html` + `style.css` + `app.js`）与模拟数据**打包成离线预览页，再由本机 Chrome 无头渲染截图、按自然区块边界裁切得到。WorkBuddy2API 面板的两张直接取上游官方界面截图 `docs/images/*.webp`，等比转成 1200px 宽 PNG。客户端最多读取前 8 张预览图，单张建议 < 2MB；本源 6 张合计约 2.4MB。
 
 ## 字段取值依据
 
@@ -107,21 +114,21 @@ IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带�
 | --- | --- | --- |
 | `schema_version` | `"2"`（字符串） | V2 规范，不能写成 `2` 或 `"2.0"` |
 | `source_info.author` | 老汪不讲武德 | 源维护者；与 `maintainer` 恰为同一主体 |
-| `appname` | `oesp-fanctl` / `ipsense` | 与两个 FPK `manifest` 的 `appname` 完全一致、保留大小写 |
-| `platform` | `["arm"]` / `["all"]` | 取自两个 FPK `manifest` 的 `platform` |
+| `appname` | `oesp-fanctl` / `ipsense` / `wb2api-panel` | 与三个 FPK `manifest` 的 `appname` 完全一致、保留大小写 |
+| `platform` | `["arm"]` / `["all"]` / `["arm"]` | 取自各 FPK `manifest` 的 `platform`；`wb2api-panel` 只内置 ARM64 二进制，故限定 `arm` |
 | `categories` | 固定九个分类内，最多 2 个 | 主分类写在数组第一项 |
 | `preview_urls` | 每个应用 2 个相对 URL | V2 可选的 URL 字符串数组，最多读取前 8 张 |
 | `run_as` | `"package"` | 与 FnDepot 官方源全部应用写法一致（FPK 内部的 `config/privilege` run-as 为 root，属包内运行身份，两者不冲突） |
 | `install_type` | `"root"` | 系统空间；与官方源 `fntermx` 等原生 FPK 应用一致 |
 | `is_docker` | `false` | 两者都是 fnOS 原生 FPK，非 Docker 应用 |
-| `service_port` | `""` | 都通过飞牛统一网关 `/app/<appname>` 访问，无独立服务端口（`ipsense` manifest `checkport = false`） |
-| `os_min_version` | ipsense `1.1.8` | 取自 `ipsense` 的 FPK manifest；`oesp-fanctl` 未声明，留空表示不限制 |
+| `service_port` | `""` | 三者都通过飞牛统一网关 `/app/<appname>` 访问，无独立面板端口；`wb2api-panel` 的 TCP `7863` 只供局域网 API 直连，不填服务端口 |
+| `os_min_version` | ipsense / wb2api-panel `1.1.8` | 取自各自 FPK manifest；`oesp-fanctl` 未声明，留空表示不限制 |
 
 如客户端实际安装行为与上述判断不符，只需改 `scripts/build_source.py` 里的 `APPS` 常量后重新生成。
 
 ## 版本号、哈希与下载地址
 
-这三项最容易手抄出错，因此全部由脚本从上游自动生成，不手工维护：
+这三项最容易手抄出错，因此全部由脚本从各应用项目仓库的 GitHub Releases 自动生成，不手工维护：
 
 - **版本号**取自 FPK 文件名（`oesp-fanctl_1.16_arm.fpk` → `1.16`），保证与 FPK 内部 `manifest` 的 `version` 一致；`v1.16.0` 这类 git tag 仅用于定位 Release，不写进源。
 - **`sha256`** 取 GitHub Release asset 的 `digest`，**`size`** 取 `size`（Bytes，非负整数）。存在 sha256 时客户端会强制校验。
@@ -130,6 +137,8 @@ IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带�
 - 非 FPK 附件（如 `ipsense-agent-bridge.zip`）会被自动跳过。
 
 `ipsense` 的 `ipsense-agent-bridge` skill 包与 FPK 分开安装，不属于本源的安装包范畴，用户需从对应 Release 自行下载。
+
+> Release 列表接口偶发返回空（新建 Release 的索引延迟，或 fork 仓库的限制），`build_source.py` 会自动枚举仓库 tags 并逐个按 `/releases/tags/<tag>` 取回，避免漏版本；`verify_source.py --check-urls` 复用同一逻辑做资产兜底核对。新增应用只需改 `scripts/build_source.py` 的 `APPS` 常量。
 
 ## 更新流程
 

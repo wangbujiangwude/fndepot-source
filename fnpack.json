@@ -4,7 +4,7 @@
     "name": "老汪的飞牛应用源",
     "author": "老汪不讲武德",
     "homepage": "https://github.com/wangbujiangwude",
-    "description": "OESP 风扇助手与 IP 动态感知的 FnDepot 外部应用源（V2）"
+    "description": "OESP 风扇助手、IP 动态感知与 WorkBuddy2API 面板的 FnDepot 外部应用源（V2）"
   },
   "apps": {
     "oesp-fanctl": {
@@ -449,6 +449,45 @@
               "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v2.0.0/ipsense_2.0.0_arm.fpk",
               "size": 4582579,
               "sha256": "dcc7632270cabab0ff3b550f2d0afef3d306ac2d529a77a35d35e41908f1d6d3"
+            }
+          },
+          "os_min_version": "1.1.8"
+        }
+      }
+    },
+    "wb2api-panel": {
+      "display_name": "WorkBuddy2API 面板",
+      "desc": "把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关：官方 ARM64 单文件二进制原样内置，飞牛桌面点开即用，无需 Docker。<br><br>面板走飞牛统一网关，不占用 HTTP 端口；API 同时监听 TCP 7863，Claude Code 等客户端可直接连 NAS 的 7863 端口。<br><br><b>仅适用于 ARM64 飞牛 NAS</b>；账号与配置落在独立数据目录，卸载升级不丢。",
+      "platform": [
+        "arm"
+      ],
+      "categories": [
+        "AI赋能",
+        "编程开发"
+      ],
+      "icon_url": "./assets/wb2api-panel.png",
+      "preview_urls": [
+        "./assets/preview/wb2api-panel-1.png",
+        "./assets/preview/wb2api-panel-2.png"
+      ],
+      "readme_url": "https://raw.githubusercontent.com/wangbujiangwude/wb2api-panel-fnos/main/README.md",
+      "bug_report_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos/issues",
+      "maintainer": "老汪不讲武德",
+      "maintainer_url": "https://github.com/wangbujiangwude",
+      "run_as": "package",
+      "install_type": "root",
+      "is_docker": false,
+      "service_port": "",
+      "os_min_version": "1.1.8",
+      "releases": {
+        "1.15.2": {
+          "changelog": "fnOS 原生 FPK 首发",
+          "updated_at": "2026-12-03T01:35:05+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos/releases/download/v1.15.2/wb2api-panel_1.15.2_arm.fpk",
+              "size": 9917860,
+              "sha256": "82b550c7dcfcb9cc3e19f45f1d60b7ecfbd6895fcbb0db0152c2c937d7a1cb76"
             }
           },
           "os_min_version": "1.1.8"

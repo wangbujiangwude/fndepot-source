@@ -6,6 +6,7 @@
 数据源：
   - wangbujiangwude/oesp-fanctl   （OESP 风扇助手，仅 arm 包）
   - wangbujiangwude/ipsense-fnos  （IP 动态感知，all / x86 / arm 三包）
+  - wangbujiangwude/wb2api-panel-fnos （WorkBuddy2API 面板，仅 arm 包）
 
 版本号取自 FPK 文件名（与 FPK manifest 内的 version 保持一致），
 sha256 / size 直接取 GitHub Release asset 的 digest / size，不手工填写。
@@ -32,6 +33,7 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "fnpack.json"
@@ -43,7 +45,7 @@ SOURCE_INFO = {
     "name": "老汪的飞牛应用源",
     "author": "老汪不讲武德",
     "homepage": "https://github.com/wangbujiangwude",
-    "description": "OESP 风扇助手与 IP 动态感知的 FnDepot 外部应用源（V2）",
+    "description": "OESP 风扇助手、IP 动态感知与 WorkBuddy2API 面板的 FnDepot 外部应用源（V2）",
     # 不提供 i18n：让所有语言环境都回退到中文基础字段
 }
 
@@ -106,14 +108,43 @@ APPS = {
         "os_min_version": "1.1.8",
         # 不提供 i18n.en-US，避免中文环境下客户端命中英文文案
     },
+    "wb2api-panel": {
+        "repo": "wb2api-panel-fnos",
+        "display_name": "WorkBuddy2API 面板",
+        "desc": (
+            "把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关：官方 ARM64 单文件二进制原样内置，"
+            "飞牛桌面点开即用，无需 Docker。<br><br>"
+            "面板走飞牛统一网关，不占用 HTTP 端口；API 同时监听 TCP 7863，"
+            "Claude Code 等客户端可直接连 NAS 的 7863 端口。<br><br>"
+            "<b>仅适用于 ARM64 飞牛 NAS</b>；账号与配置落在独立数据目录，卸载升级不丢。"
+        ),
+        "platform": ["arm"],
+        "categories": ["AI赋能", "编程开发"],
+        "icon_url": "./assets/wb2api-panel.png",
+        "preview_urls": [
+            "./assets/preview/wb2api-panel-1.png",
+            "./assets/preview/wb2api-panel-2.png",
+        ],
+        "readme_url": f"https://raw.githubusercontent.com/{OWNER}/wb2api-panel-fnos/main/README.md",
+        "bug_report_url": f"https://github.com/{OWNER}/wb2api-panel-fnos/issues",
+        "maintainer": "老汪不讲武德",
+        "maintainer_url": f"https://github.com/{OWNER}",
+        "run_as": "package",
+        "install_type": "root",
+        "is_docker": False,
+        "service_port": "",
+        # FPK manifest: os_min_version = 1.1.8 / platform = arm
+        "os_min_version": "1.1.8",
+        # 不提供 i18n.en-US，避免中文环境下客户端命中英文文案
+    },
 }
 
 FPK_RE = re.compile(r"^.+?_(\d+(?:\.\d+)*)_(all|x86|arm)\.fpk$", re.IGNORECASE)
 VALID_ARCH = {"all", "x86", "arm"}
 
 
-def fetch_releases(repo: str) -> list[dict]:
-    url = API.format(owner=OWNER, repo=repo)
+def _api_json(path: str, token: str) -> object:
+    url = "https://api.github.com/" + path.lstrip("/")
     req = urllib.request.Request(
         url,
         headers={
@@ -121,14 +152,41 @@ def fetch_releases(repo: str) -> list[dict]:
             "Accept": "application/vnd.github+json",
         },
     )
-    token = os.environ.get("GITHUB_TOKEN")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.load(resp)
+        return json.load(resp)
+
+
+def fetch_releases(repo: str, token: str | None = None) -> list[dict]:
+    """取仓库全部 Release。
+
+    列表接口偶发返回空（新建 Release 的索引延迟，或 fork 仓库的限制），
+    此时回退为「枚举 tags → 按 tag 精确取 Release」，保证版本不丢。
+    """
+    token = token or os.environ.get("GITHUB_TOKEN") or ""
+    data = _api_json(f"repos/{OWNER}/{repo}/releases?per_page=100", token)
     if not isinstance(data, list):
         raise RuntimeError(f"{repo}: GitHub API 未返回列表：{str(data)[:200]}")
-    return data
+    if data:
+        return data
+    tags = _api_json(f"repos/{OWNER}/{repo}/tags?per_page=100", token)
+    out: list[dict] = []
+    for tag in tags if isinstance(tags, list) else []:
+        name = tag.get("name", "") if isinstance(tag, dict) else ""
+        if not name:
+            continue
+        try:
+            rel = _api_json(
+                f"repos/{OWNER}/{repo}/releases/tags/{quote(name, safe='')}", token
+            )
+        except Exception:
+            continue  # 普通 tag（没有 Release）跳过
+        if isinstance(rel, dict) and rel.get("tag_name"):
+            out.append(rel)
+    if out:
+        print(f"  [{repo}] 列表接口为空，已按 tags 回退取回 {len(out)} 个 Release", file=sys.stderr)
+    return out
 
 
 def to_cst(iso_utc: str) -> str:

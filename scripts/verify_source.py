@@ -26,6 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "fnpack.json"
 
+# 复用 build_source.py 的 APPS 常量：新增应用只需改一处，避免仓库映射写死在两处
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_source import APPS as SOURCE_APPS, fetch_releases as fetch_gh_releases  # noqa: E402
+
 CATEGORIES = {
     "影音娱乐", "系统工具", "编程开发", "AI赋能", "生活服务",
     "智能智控", "教育学习", "游戏地带", "硬件驱动",
@@ -192,17 +196,10 @@ def release_asset_index(token: str = "") -> dict[str, tuple[int, str]]:
     api.github.com 通道通常比 github.com 下载隧道稳定，用于在 HEAD 失败时兜底核对。
     """
     index: dict[str, tuple[int, str]] = {}
-    for repo in ("oesp-fanctl", "ipsense-fnos"):
-        url = f"https://api.github.com/repos/wangbujiangwude/{repo}/releases?per_page=100"
-        req = urllib.request.Request(url, headers={
-            "User-Agent": "fndepot-verify/1.0",
-            "Accept": "application/vnd.github+json",
-        })
-        if token:
-            req.add_header("Authorization", f"Bearer {token}")
+    for repo in {meta["repo"] for meta in SOURCE_APPS.values()}:
+        # 复用 build_source.fetch_releases：列表接口为空时会自动按 tags 回退
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                releases = json.load(r)
+            releases = fetch_gh_releases(repo, token)
         except Exception:
             return {}
         if not isinstance(releases, list):
@@ -339,9 +336,10 @@ def main() -> int:
 
         latest = sorted(rels, key=lambda v: tuple(int(x) if x.isdigit() else x for x in re.split(r"[.\-]", v)))[-1]
         infos.append(f"{name}: {len(rels)} 个版本，最新 {latest}，{sum(len(r.get('packages', {})) for r in rels.values())} 个安装包")
-        # 推断上游仓库，供 --check-manifest 使用
-        guess = "oesp-fanctl" if name == "oesp-fanctl" else "ipsense-fnos"
-        manifest_targets.append((name, guess, latest))
+        # 推断上游仓库，供 --check-manifest 使用；映射来自 build_source.py 的 APPS
+        repo = SOURCE_APPS.get(name, {}).get("repo")
+        if repo:
+            manifest_targets.append((name, repo, latest))
 
     if args.check_manifest:
         for name, repo, latest in manifest_targets:
