@@ -72,7 +72,9 @@ APPS = {
         "readme_url": f"https://raw.githubusercontent.com/{OWNER}/oesp-fanctl/main/README.md",
         "bug_report_url": f"https://github.com/{OWNER}/oesp-fanctl/issues",
         "maintainer": "老汪不讲武德",
-        "maintainer_url": f"https://github.com/{OWNER}",
+        "maintainer_url": f"https://github.com/{OWNER}/oesp-fanctl",
+        "distributor": "老汪不讲武德",
+        "distributor_url": "https://mp.weixin.qq.com/s/84uib8c63WJFSbnMQF7JOg",
         "run_as": "package",
         "install_type": "root",
         "is_docker": False,
@@ -100,7 +102,9 @@ APPS = {
         "readme_url": f"https://raw.githubusercontent.com/{OWNER}/ipsense-fnos/main/README.md",
         "bug_report_url": f"https://github.com/{OWNER}/ipsense-fnos/issues",
         "maintainer": "老汪不讲武德",
-        "maintainer_url": f"https://github.com/{OWNER}",
+        "maintainer_url": "https://ipsense.de5.net",
+        "distributor": "老汪不讲武德",
+        "distributor_url": "https://space.bilibili.com/493481214",
         "run_as": "package",
         "install_type": "root",
         "is_docker": False,
@@ -129,7 +133,8 @@ APPS = {
         "readme_url": f"https://raw.githubusercontent.com/{OWNER}/wb2api-panel-fnos/main/README.md",
         "bug_report_url": f"https://github.com/{OWNER}/wb2api-panel-fnos/issues",
         "maintainer": "老汪不讲武德",
-        "maintainer_url": f"https://github.com/{OWNER}",
+        "distributor": "yreidev",
+        "distributor_url": "https://github.com/yreidev/workbuddy2api-panel",
         "run_as": "package",
         "install_type": "root",
         "is_docker": False,
@@ -143,12 +148,18 @@ APPS = {
         "display_name": "内存压缩",
         "desc": (
             "给飞牛 NAS 用的图形化内存压缩（zram）管理应用：一键开启 / 关闭压缩内存，"
-            "可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br><br>"
+            "可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br>"
             "压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，"
-            "zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br><br>"
+            "zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>"
             "更改大小或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM。<br>"
-            "⚠️ <b>目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。<br>"
-            "企鹅群：1132993836　微信公众号：老汪巨靠谱"
+            "<b>⚠️ 目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。<br>"
+            "企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>"
+            'GitHub：<a href="https://github.com/wangbujiangwude/zram-manager-fnos" target="_blank">'
+            "wangbujiangwude/zram-manager-fnos</a><br>"
+            '哔哩哔哩：<a href="https://space.bilibili.com/493481214" target="_blank">'
+            "space.bilibili.com/493481214</a><br>"
+            '<img src="https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/docs/wechat-qr.png" '
+            'alt="微信公众号 · 老汪巨靠谱" width="720" height="263">'
         ),
         "platform": ["arm"],
         "categories": ["系统工具"],
@@ -160,7 +171,9 @@ APPS = {
         "readme_url": f"https://raw.githubusercontent.com/{OWNER}/zram-manager-fnos/main/README.md",
         "bug_report_url": f"https://github.com/{OWNER}/zram-manager-fnos/issues",
         "maintainer": "老汪不讲武德",
-        "maintainer_url": f"https://github.com/{OWNER}",
+        "maintainer_url": f"https://github.com/{OWNER}/zram-manager-fnos",
+        "distributor": "老汪不讲武德",
+        "distributor_url": "https://space.bilibili.com/493481214",
         "run_as": "package",
         "install_type": "root",
         "is_docker": False,

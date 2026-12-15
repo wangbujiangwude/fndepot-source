@@ -96,7 +96,7 @@ fndepot-source/
 
 ## 中文简介与预览图
 
-**简介**：`display_name`、`desc` 全部为中文基础字段，`desc` 支持 HTML（`<br>` 分段、`<b>` 强调，客户端会清理危险内容）。IP 动态感知简介末尾按要求加了一行 `企鹅群：1132993836`。
+**简介**：`display_name`、`desc` 全部为中文基础字段，`desc` 支持 HTML（`<br>` 分段、`<b>` 强调、`<a>` 链接与 `<img>` 图片，客户端会清理危险内容；简介图片不用于应用卡片）。IP 动态感知简介末尾按要求加了一行 `企鹅群：1132993836`；内存压缩 1.2.0 的简介与 FPK `manifest` 对齐，附企鹅群、公众号、GitHub / 哔哩哔哩链接与公众号二维码。
 
 **为什么不给 `i18n`**：V2 的回退顺序是「精确语言 → 同语系候选 → `en-US` → `zh-CN` → 基础字段」，`en-US` 排在基础字段之前。此前源里提供了 `en-US` 英文文案，导致中文系统的客户端也命中英文，应用名和简介显示成英文。现在移除全部 `i18n` 分支，任何语言环境最终都回退到中文基础字段；基础字段仍按规范完整填写。
 
@@ -130,6 +130,8 @@ IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带�
 | `is_docker` | `false` | 两者都是 fnOS 原生 FPK，非 Docker 应用 |
 | `service_port` | `""` | 四者都通过飞牛统一网关 `/app/<appname>` 访问，无独立面板端口；`wb2api-panel` 的 TCP `7863` 只供局域网 API 直连，不填服务端口 |
 | `os_min_version` | ipsense / wb2api-panel `1.1.8` | 取自各自 FPK manifest；`oesp-fanctl` 未声明，留空表示不限制 |
+| `maintainer` / `maintainer_url` | 老汪不讲武德；`ipsense` → `https://ipsense.de5.net`，`oesp-fanctl` / `zram-manager` → 各自 GitHub 仓库，`wb2api-panel` 不填 | 取自各 FPK `manifest` 的开发者字段（`wb2api-panel` 上游未声明 `maintainer_url`） |
+| `distributor` / `distributor_url` | 老汪不讲武德（`wb2api-panel` 为上游 `yreidev`） | 取自各 FPK `manifest` 的发布者字段：`zram-manager` / `ipsense` 指向哔哩哔哩空间，`oesp-fanctl` 指向公众号文章，`wb2api-panel` 指向上游仓库 |
 
 如客户端实际安装行为与上述判断不符，只需改 `scripts/build_source.py` 里的 `APPS` 常量后重新生成。
 
