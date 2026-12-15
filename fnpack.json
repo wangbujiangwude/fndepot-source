@@ -496,7 +496,7 @@
     },
     "zram-manager": {
       "display_name": "内存压缩",
-      "desc": "给飞牛 NAS 用的图形化内存压缩（zram）管理应用：一键开启 / 关闭压缩内存，可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br><br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计，支持 zstd / lz4 等内核算法；更改大小或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM。<br><br>⚠️ <b>目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。",
+      "desc": "给飞牛 NAS 用的图形化内存压缩（zram）管理应用：一键开启 / 关闭压缩内存，可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br><br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br><br>更改大小或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM。<br>⚠️ <b>目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。<br>企鹅群：1132993836　微信公众号：老汪巨靠谱",
       "platform": [
         "arm"
       ],
@@ -526,6 +526,18 @@
               "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.1.0/zram-manager_1.1.0_arm.fpk",
               "size": 77895,
               "sha256": "23b6e8cc648794507830c633cdb0328f0c7499ea7f406edf97fa2cd0130330c3"
+            }
+          },
+          "os_min_version": "1.1.8"
+        },
+        "1.2.0": {
+          "changelog": "应用介绍与公众号二维码（仅 ARM64）",
+          "updated_at": "2026-12-15T21:35:07+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.2.0/zram-manager_1.2.0_arm.fpk",
+              "size": 78836,
+              "sha256": "7d3717b6621b80b297bb463539382effb8f1c09f86dbd10d36e87de0c30e3fad"
             }
           },
           "os_min_version": "1.1.8"

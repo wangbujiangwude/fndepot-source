@@ -7,14 +7,14 @@
 | `oesp-fanctl` | OESP风扇助手 | `arm` | 系统工具、硬件驱动 | `1.15` ~ `1.16`（2 版） | 2 个（`arm`） |
 | `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.0`（17 版） | 51 个（`all` / `x86` / `arm`） |
 | `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2`（1 版） | 1 个（`arm`） |
-| `zram-manager` | 内存压缩 | `arm` | 系统工具 | `1.1.0`（1 版） | 1 个（`arm`） |
+| `zram-manager` | 内存压缩 | `arm` | 系统工具 | `1.1.0` ~ `1.2.0`（2 版） | 2 个（`arm`） |
 
-合计 55 个安装包，`fnpack.json` 约 25KB。
+合计 56 个安装包，`fnpack.json` 约 26KB。
 
 - **OESP风扇助手**：为 OES Plus（Amlogic S922X）刷 fnOS 打造的 GPIO 直控温控风扇工具，仅 ARM64 / OES Plus 可用，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏。
 - **IP 动态感知**：6 类访问与扫描日志的可视化观测应用，只观测、不封禁、不改防火墙。上游同时发布 `all`、`x86`、`arm` 三个包，正好对应 V2 的架构选择顺序 `packages.[当前架构] -> packages.all`：x86 / ARM 设备优先取专用包，`all` 作为通用回退。
 - **WorkBuddy2API 面板**：把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，官方 ARM64 单文件二进制原样内置。只有 `arm` 包，x86 设备上客户端会自动隐藏；FPK 发布在独立仓库 `wb2api-panel-fnos`，图标与预览图仍随本源仓库发布。
-- **内存压缩**：给飞牛 NAS 用的图形化 zram 内存压缩管理应用，一键开启 / 关闭压缩内存，可调大小、算法与 zstd 等级；压缩比与已节省内存合并 zswap 与 zram 真实数据统计。**目前仅支持 ARM64（aarch64），需 fnOS 1.1.8 及以上**，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏；FPK 仅发布安装包、不公开源码，发布在独立仓库 `zram-manager-fnos`。
+- **内存压缩**：给飞牛 NAS 用的图形化 zram 内存压缩管理应用，一键开启 / 关闭压缩内存，可调大小、算法与 zstd 等级；压缩比与已节省内存合并 zswap 与 zram 真实数据统计。开发者与发布者均为老汪不讲武德（GitHub 仓库 / 哔哩哔哩），应用详情页附企鹅群与公众号二维码。**目前仅支持 ARM64（aarch64），需 fnOS 1.1.8 及以上**，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏；FPK 仅发布安装包、不公开源码，发布在独立仓库 `zram-manager-fnos`。
 
 > 外部源由用户自行添加，仅在本地客户端生效；FnDepot 不对外部源的应用代码、安装包安全性或运行稳定性做审核、担保或背书。
 
