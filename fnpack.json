@@ -548,6 +548,18 @@
             }
           },
           "os_min_version": "1.1.8"
+        },
+        "1.2.1": {
+          "changelog": "修复空数据统计失真与就绪提示（仅 ARM64）",
+          "updated_at": "2026-12-15T21:48:13+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.2.1/zram-manager_1.2.1_arm.fpk",
+              "size": 79136,
+              "sha256": "ab5433ef1ed663940697124071f3ed8ced9413c656fe58e007f1c6c04f64353a"
+            }
+          },
+          "os_min_version": "1.1.8"
         }
       }
     }
