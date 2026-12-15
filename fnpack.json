@@ -4,7 +4,7 @@
     "name": "老汪的飞牛应用源",
     "author": "老汪不讲武德",
     "homepage": "https://github.com/wangbujiangwude",
-    "description": "OESP 风扇助手、IP 动态感知与 WorkBuddy2API 面板的 FnDepot 外部应用源（V2）"
+    "description": "OESP 风扇助手、IP 动态感知、WorkBuddy2API 面板与内存压缩的 FnDepot 外部应用源（V2）"
   },
   "apps": {
     "oesp-fanctl": {
@@ -84,17 +84,17 @@
           "updated_at": "2026-11-16T00:00:37+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.14/ipsense_1.1.14_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.14/ipsense_1.1.14_all.fpk",
               "size": 4341230,
               "sha256": "415a0fe0757e3a9bffe8941604a856840a62debe10162cddcfb32847311e863c"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.14/ipsense_1.1.14_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.14/ipsense_1.1.14_x86.fpk",
               "size": 4341207,
               "sha256": "288de8f4f4bc94221dcf5d02233e733bb1fcbdda73e5962c9b16840288a7f0d6"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.14/ipsense_1.1.14_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.14/ipsense_1.1.14_arm.fpk",
               "size": 4341207,
               "sha256": "7d2761abe52ea93f6dd3c44fb5f5547c4071a37d1c693807a70125ce15bc340e"
             }
@@ -106,17 +106,17 @@
           "updated_at": "2026-11-19T01:16:09+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.15/ipsense_1.1.15_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.15/ipsense_1.1.15_all.fpk",
               "size": 4350131,
               "sha256": "019d802f5aeee343f5bc62dd71e041783959333a003b0db1cd203a1b650242b5"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.15/ipsense_1.1.15_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.15/ipsense_1.1.15_x86.fpk",
               "size": 4350109,
               "sha256": "0c7ffb75555f1d9b9e4a4e405f3c3757650ad01d632a3424c27567e13b9d7bda"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.15/ipsense_1.1.15_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.15/ipsense_1.1.15_arm.fpk",
               "size": 4350109,
               "sha256": "d450c282283368ea30d69a1d8da589a18e99898e4104c6a53926740b7673f510"
             }
@@ -128,17 +128,17 @@
           "updated_at": "2026-11-19T11:05:04+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.16/ipsense_1.1.16_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.16/ipsense_1.1.16_all.fpk",
               "size": 4360297,
               "sha256": "53315cc8bc6f45a4ad29f15111e80a9f1a7db56ecae9ebbc2419478dcf85c0fe"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.16/ipsense_1.1.16_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.16/ipsense_1.1.16_x86.fpk",
               "size": 4360274,
               "sha256": "b898abb6303a01d4e235bf115cf9698dde2991a9b22d8b92ec3b1551696807a4"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.16/ipsense_1.1.16_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.16/ipsense_1.1.16_arm.fpk",
               "size": 4360274,
               "sha256": "da2c0d40725b6ea189c7ff1e3fc50cd3eb650d2fbad2d6ca9d77a293da1fa87e"
             }
@@ -150,17 +150,17 @@
           "updated_at": "2026-11-19T14:47:40+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.17/ipsense_1.1.17_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.17/ipsense_1.1.17_all.fpk",
               "size": 4369238,
               "sha256": "4dc466519eb4aa2ea263d691a042e18e7161c4e92133033de992d44dd3a093b0"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.17/ipsense_1.1.17_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.17/ipsense_1.1.17_x86.fpk",
               "size": 4369215,
               "sha256": "b25f39dfba35371e0c4e1fa6b974c68164e8468b49aa79f62b428bc12629245a"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.17/ipsense_1.1.17_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.17/ipsense_1.1.17_arm.fpk",
               "size": 4369215,
               "sha256": "91306628ceb67823b164b33abfed793e9ba33d8fddbc22930c4b13cf3a90780b"
             }
@@ -172,17 +172,17 @@
           "updated_at": "2026-11-19T17:25:11+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.18/ipsense_1.1.18_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.18/ipsense_1.1.18_all.fpk",
               "size": 4520507,
               "sha256": "4dfce13763a4056b1fb22cd0edff042e8b457a576b7f51cc7bef0e691cdb1bdd"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.18/ipsense_1.1.18_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.18/ipsense_1.1.18_x86.fpk",
               "size": 4520484,
               "sha256": "dc9604219fd3aa864912d58ecf837152d7a0b80cba6305282b3d527c161eb7c6"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.18/ipsense_1.1.18_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.18/ipsense_1.1.18_arm.fpk",
               "size": 4520484,
               "sha256": "3a9e047873509c4d319cab62b6a8d0c79da34995b1c1b975c36f3bd7b6351a0d"
             }
@@ -194,17 +194,17 @@
           "updated_at": "2026-11-19T18:29:22+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.19/ipsense_1.1.19_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.19/ipsense_1.1.19_all.fpk",
               "size": 4521143,
               "sha256": "b2b552ff398c340edc43b14d3676eaee8f2cc748bdb1396931e607aa39b5c623"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.19/ipsense_1.1.19_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.19/ipsense_1.1.19_x86.fpk",
               "size": 4521120,
               "sha256": "827d6728108e47f34f24227acadce5b2b7ef55900a1950ac6140da04ec9392b0"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.19/ipsense_1.1.19_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.19/ipsense_1.1.19_arm.fpk",
               "size": 4521120,
               "sha256": "f2646b22dc817791a6928f5ebcdf41f547dac759e1440ce843354f47ab3963a0"
             }
@@ -216,17 +216,17 @@
           "updated_at": "2026-11-20T01:06:56+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.20/ipsense_1.1.20_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.20/ipsense_1.1.20_all.fpk",
               "size": 4523485,
               "sha256": "bac47d576b5e9a047faf1ce89ca3146a30727148fefdc84eecf90787f8b3bbb3"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.20/ipsense_1.1.20_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.20/ipsense_1.1.20_x86.fpk",
               "size": 4523462,
               "sha256": "b9ea1a71c118d56e2b2e13c466c15893a9d41c87b92ddfae9985900c85d7fb2e"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.20/ipsense_1.1.20_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.20/ipsense_1.1.20_arm.fpk",
               "size": 4523462,
               "sha256": "92c8059eeed658d978e7144dd2a3be0deeab151e3f08056ea155a5418cdce5cc"
             }
@@ -238,17 +238,17 @@
           "updated_at": "2026-11-20T01:07:20+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.21/ipsense_1.1.21_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.21/ipsense_1.1.21_all.fpk",
               "size": 4525251,
               "sha256": "50effc003ac73c137cad1d6ef86cda2d98348344af893be70e4bb0fa5c7f7fce"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.21/ipsense_1.1.21_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.21/ipsense_1.1.21_x86.fpk",
               "size": 4525228,
               "sha256": "8f80033b2df329aa1289133a375d329635aa78e70f3e59121aac8b8568204bec"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.21/ipsense_1.1.21_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.21/ipsense_1.1.21_arm.fpk",
               "size": 4525228,
               "sha256": "a3eb770259fcae1bf8882105469a734f20a2c57f1273811745caf6a238f1f346"
             }
@@ -260,17 +260,17 @@
           "updated_at": "2026-11-21T02:39:53+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.22/ipsense_1.1.22_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.22/ipsense_1.1.22_all.fpk",
               "size": 4533608,
               "sha256": "122ede7abe0cc37c113082be3c32837d88a105968bd45783907cf6f8ade4cb2b"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.22/ipsense_1.1.22_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.22/ipsense_1.1.22_x86.fpk",
               "size": 4533586,
               "sha256": "afad411f4d5c7ca760cfc8a4eb0de37575d6fc5a6bcfd2698b2cbf766b0af736"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.22/ipsense_1.1.22_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.22/ipsense_1.1.22_arm.fpk",
               "size": 4533585,
               "sha256": "a746b7fa809170b16188018498e0e8bc07e53e119de7bc543417537bea98e030"
             }
@@ -282,17 +282,17 @@
           "updated_at": "2026-11-21T02:40:15+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.23/ipsense_1.1.23_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.23/ipsense_1.1.23_all.fpk",
               "size": 4536025,
               "sha256": "9046aaa9fe1a448304814dd7b10fcd172ff15d94d58c1c07a85da0154356f693"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.23/ipsense_1.1.23_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.23/ipsense_1.1.23_x86.fpk",
               "size": 4536002,
               "sha256": "3517a88985a887fe4b086770887b83ebde52149a0b622a429c78c1666916b544"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.23/ipsense_1.1.23_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.23/ipsense_1.1.23_arm.fpk",
               "size": 4536002,
               "sha256": "5b482e57a38ef0a22272be397230b12e7f3cc95e9b67a1e85caaeab6f7ef4308"
             }
@@ -304,17 +304,17 @@
           "updated_at": "2026-11-21T02:40:38+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.24/ipsense_1.1.24_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.24/ipsense_1.1.24_all.fpk",
               "size": 4537414,
               "sha256": "93910bb5d7d316567ca57aa2737267adf98d1b1205ba15f158d6f977366a284f"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.24/ipsense_1.1.24_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.24/ipsense_1.1.24_x86.fpk",
               "size": 4537391,
               "sha256": "dd9a9546d96549bbaaf233f0207b3a2d92220fb00785cf2f473841aa615d5184"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.24/ipsense_1.1.24_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.24/ipsense_1.1.24_arm.fpk",
               "size": 4537391,
               "sha256": "6fa311a2bc52f97d5e3a7465c0046bcf6aa3bb8c41738e2ad78dc1da0d5296ca"
             }
@@ -326,17 +326,17 @@
           "updated_at": "2026-11-23T16:00:24+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.25/ipsense_1.1.25_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.25/ipsense_1.1.25_all.fpk",
               "size": 4545094,
               "sha256": "6e4ae1a1d7994ae25db05b58a6e44cf955d39bcf6808244f49021e6a53a8ad8a"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.25/ipsense_1.1.25_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.25/ipsense_1.1.25_x86.fpk",
               "size": 4545071,
               "sha256": "61e3ab3e3ba605381c6d9f0b658ac2aecce6598e0435522b5861520bc12cd8aa"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.25/ipsense_1.1.25_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.25/ipsense_1.1.25_arm.fpk",
               "size": 4545071,
               "sha256": "713e0e2d0a0ac216ae1e6cc171a2e9bdd7025e152dc3f95948f766ff1617a517"
             }
@@ -348,17 +348,17 @@
           "updated_at": "2026-11-23T16:00:57+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.26/ipsense_1.1.26_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.26/ipsense_1.1.26_all.fpk",
               "size": 4543991,
               "sha256": "26cbef93958eccd5702704296f68ae1e25bcaf94e29363e1b1d561ef43d46381"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.26/ipsense_1.1.26_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.26/ipsense_1.1.26_x86.fpk",
               "size": 4543968,
               "sha256": "b656f1e0036f8166ad4fbfdc107c39b3f417b63539ef41477c83a3e9221ef895"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.26/ipsense_1.1.26_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.26/ipsense_1.1.26_arm.fpk",
               "size": 4543968,
               "sha256": "53719985fc92b437ddce400a0d60ad310a3dd41cd3e7b58819d83b1732596c95"
             }
@@ -370,17 +370,17 @@
           "updated_at": "2026-11-23T16:01:20+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.27/ipsense_1.1.27_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.27/ipsense_1.1.27_all.fpk",
               "size": 4550575,
               "sha256": "a874395623203715331b32781d6df76bc2f8d2c11ae50e1ba6514809698a6871"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.27/ipsense_1.1.27_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.27/ipsense_1.1.27_x86.fpk",
               "size": 4550552,
               "sha256": "9963b5d2a4d99ab6d26d5d47ab1641ab6e6d81389ff950977fbbaf2c20bdcf29"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.27/ipsense_1.1.27_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.27/ipsense_1.1.27_arm.fpk",
               "size": 4550552,
               "sha256": "e68cd85a0dc6101b6b2138b7e504db100ece976a840182017f465520159d7f5b"
             }
@@ -392,17 +392,17 @@
           "updated_at": "2026-11-23T16:01:42+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.28/ipsense_1.1.28_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.28/ipsense_1.1.28_all.fpk",
               "size": 4551763,
               "sha256": "f69153d3a87d9c0dbfb858c3801952665d753a66e832156e8a0bafd0fe4796ea"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.28/ipsense_1.1.28_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.28/ipsense_1.1.28_x86.fpk",
               "size": 4551740,
               "sha256": "6d2e536683648a10679e7c99406336173bc6cb7b1698698caa59a53c56d2cf75"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.28/ipsense_1.1.28_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.28/ipsense_1.1.28_arm.fpk",
               "size": 4551740,
               "sha256": "4f3db459dc8ec475dfaafe3f52948282ad46eb8523ccb10505b51e4e0b9514e4"
             }
@@ -414,17 +414,17 @@
           "updated_at": "2026-11-23T16:02:05+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.29/ipsense_1.1.29_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.29/ipsense_1.1.29_all.fpk",
               "size": 4552301,
               "sha256": "a81d212532032b1a05e4cb601660ff40b856f3297b4c48a6f43404c2fd599a11"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.29/ipsense_1.1.29_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.29/ipsense_1.1.29_x86.fpk",
               "size": 4552278,
               "sha256": "75a4eb9c4caf5041ce739e848c78f7e41ebdea6fbd4026f055746d5b82181202"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v1.1.29/ipsense_1.1.29_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v1.1.29/ipsense_1.1.29_arm.fpk",
               "size": 4552278,
               "sha256": "8aea638e9fe39f6a1e56f44e38c08771c87b6fa728e7cfeba0db6a5327ac1876"
             }
@@ -436,17 +436,17 @@
           "updated_at": "2026-11-26T19:01:54+08:00",
           "packages": {
             "all": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v2.0.0/ipsense_2.0.0_all.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v2.0.0/ipsense_2.0.0_all.fpk",
               "size": 4582579,
               "sha256": "df5c6f86b21a2a980ad1d5693da4520e34044a54fdc5945b10398b8a05a3b11a"
             },
             "x86": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v2.0.0/ipsense_2.0.0_x86.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v2.0.0/ipsense_2.0.0_x86.fpk",
               "size": 4582574,
               "sha256": "e754b184e3423709ba04757017f664d0cbe1ecedcba7240e60563a8014fa288b"
             },
             "arm": {
-              "download_url": "https://github.com/wangbujiangwude/ipsense-fnos/releases/download/v2.0.0/ipsense_2.0.0_arm.fpk",
+              "download_url": "https://github.com/wangbujiangwude/ipsense/releases/download/v2.0.0/ipsense_2.0.0_arm.fpk",
               "size": 4582579,
               "sha256": "dcc7632270cabab0ff3b550f2d0afef3d306ac2d529a77a35d35e41908f1d6d3"
             }
@@ -488,6 +488,44 @@
               "download_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos/releases/download/v1.15.2/wb2api-panel_1.15.2_arm.fpk",
               "size": 9917860,
               "sha256": "82b550c7dcfcb9cc3e19f45f1d60b7ecfbd6895fcbb0db0152c2c937d7a1cb76"
+            }
+          },
+          "os_min_version": "1.1.8"
+        }
+      }
+    },
+    "zram-manager": {
+      "display_name": "内存压缩",
+      "desc": "给飞牛 NAS 用的图形化内存压缩（zram）管理应用：一键开启 / 关闭压缩内存，可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br><br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计，支持 zstd / lz4 等内核算法；更改大小或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM。<br><br>⚠️ <b>目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。",
+      "platform": [
+        "arm"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "./assets/zram-manager.png",
+      "preview_urls": [
+        "./assets/preview/zram-manager-1.png",
+        "./assets/preview/zram-manager-2.png"
+      ],
+      "readme_url": "https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/README.md",
+      "bug_report_url": "https://github.com/wangbujiangwude/zram-manager-fnos/issues",
+      "maintainer": "老汪不讲武德",
+      "maintainer_url": "https://github.com/wangbujiangwude",
+      "run_as": "package",
+      "install_type": "root",
+      "is_docker": false,
+      "service_port": "",
+      "os_min_version": "1.1.8",
+      "releases": {
+        "1.1.0": {
+          "changelog": "图形化开启 zram 内存压缩（仅 ARM64）",
+          "updated_at": "2026-12-15T20:18:18+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.1.0/zram-manager_1.1.0_arm.fpk",
+              "size": 77895,
+              "sha256": "23b6e8cc648794507830c633cdb0328f0c7499ea7f406edf97fa2cd0130330c3"
             }
           },
           "os_min_version": "1.1.8"

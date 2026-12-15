@@ -7,6 +7,7 @@
   - wangbujiangwude/oesp-fanctl   （OESP 风扇助手，仅 arm 包）
   - wangbujiangwude/ipsense-fnos  （IP 动态感知，all / x86 / arm 三包）
   - wangbujiangwude/wb2api-panel-fnos （WorkBuddy2API 面板，仅 arm 包）
+  - wangbujiangwude/zram-manager-fnos （内存压缩，仅 arm 包）
 
 版本号取自 FPK 文件名（与 FPK manifest 内的 version 保持一致），
 sha256 / size 直接取 GitHub Release asset 的 digest / size，不手工填写。
@@ -45,7 +46,7 @@ SOURCE_INFO = {
     "name": "老汪的飞牛应用源",
     "author": "老汪不讲武德",
     "homepage": "https://github.com/wangbujiangwude",
-    "description": "OESP 风扇助手、IP 动态感知与 WorkBuddy2API 面板的 FnDepot 外部应用源（V2）",
+    "description": "OESP 风扇助手、IP 动态感知、WorkBuddy2API 面板与内存压缩的 FnDepot 外部应用源（V2）",
     # 不提供 i18n：让所有语言环境都回退到中文基础字段
 }
 
@@ -136,6 +137,34 @@ APPS = {
         # FPK manifest: os_min_version = 1.1.8 / platform = arm
         "os_min_version": "1.1.8",
         # 不提供 i18n.en-US，避免中文环境下客户端命中英文文案
+    },
+    "zram-manager": {
+        "repo": "zram-manager-fnos",
+        "display_name": "内存压缩",
+        "desc": (
+            "给飞牛 NAS 用的图形化内存压缩（zram）管理应用：一键开启 / 关闭压缩内存，"
+            "可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br><br>"
+            "压缩比与已节省内存合并 zswap 与 zram 真实数据统计，支持 zstd / lz4 等内核算法；"
+            "更改大小或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM。<br><br>"
+            "⚠️ <b>目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。"
+        ),
+        "platform": ["arm"],
+        "categories": ["系统工具"],
+        "icon_url": "./assets/zram-manager.png",
+        "preview_urls": [
+            "./assets/preview/zram-manager-1.png",
+            "./assets/preview/zram-manager-2.png",
+        ],
+        "readme_url": f"https://raw.githubusercontent.com/{OWNER}/zram-manager-fnos/main/README.md",
+        "bug_report_url": f"https://github.com/{OWNER}/zram-manager-fnos/issues",
+        "maintainer": "老汪不讲武德",
+        "maintainer_url": f"https://github.com/{OWNER}",
+        "run_as": "package",
+        "install_type": "root",
+        "is_docker": False,
+        "service_port": "",
+        # FPK manifest: os_min_version = 1.1.8 / platform = arm
+        "os_min_version": "1.1.8",
     },
 }
 
