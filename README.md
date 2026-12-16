@@ -130,8 +130,8 @@ IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带�
 | `is_docker` | `false` | 两者都是 fnOS 原生 FPK，非 Docker 应用 |
 | `service_port` | `""` | 四者都通过飞牛统一网关 `/app/<appname>` 访问，无独立面板端口；`wb2api-panel` 的 TCP `7863` 只供局域网 API 直连，不填服务端口 |
 | `os_min_version` | ipsense / wb2api-panel `1.1.8` | 取自各自 FPK manifest；`oesp-fanctl` 未声明，留空表示不限制 |
-| `maintainer` / `maintainer_url` | 老汪不讲武德；`ipsense` → `https://ipsense.de5.net`，`oesp-fanctl` / `zram-manager` → 各自 GitHub 仓库，`wb2api-panel` 不填 | 取自各 FPK `manifest` 的开发者字段（`wb2api-panel` 上游未声明 `maintainer_url`） |
-| `distributor` / `distributor_url` | 老汪不讲武德（`wb2api-panel` 为上游 `yreidev`） | 取自各 FPK `manifest` 的发布者字段：`zram-manager` / `ipsense` 指向哔哩哔哩空间，`oesp-fanctl` 指向公众号文章，`wb2api-panel` 指向上游仓库 |
+| `maintainer` / `maintainer_url` | `oesp-fanctl` / `ipsense` / `zram-manager` → 老汪不讲武德（`ipsense` → `https://ipsense.de5.net`，另两个 → 各自 GitHub 仓库）；`wb2api-panel` → `yreidev`，指向上游仓库 | 开发者＝实际开发应用的人；`wb2api-panel` 是 yreidev 的上游项目，老汪只做 fnOS 打包适配，故开发者填 yreidev |
+| `distributor` / `distributor_url` | 老汪不讲武德：`zram-manager` / `ipsense` 指向哔哩哔哩空间，`oesp-fanctl` 指向公众号文章，`wb2api-panel` 指向其 FPK 发布仓库 | 发布者＝打包/分发应用的人；四个应用的 FPK 均由老汪打包发布，与开发者不同时必填 |
 
 如客户端实际安装行为与上述判断不符，只需改 `scripts/build_source.py` 里的 `APPS` 常量后重新生成。
 

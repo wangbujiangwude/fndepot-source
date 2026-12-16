@@ -476,9 +476,10 @@
       ],
       "readme_url": "https://raw.githubusercontent.com/wangbujiangwude/wb2api-panel-fnos/main/README.md",
       "bug_report_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos/issues",
-      "maintainer": "老汪不讲武德",
-      "distributor": "yreidev",
-      "distributor_url": "https://github.com/yreidev/workbuddy2api-panel",
+      "maintainer": "yreidev",
+      "maintainer_url": "https://github.com/yreidev/workbuddy2api-panel",
+      "distributor": "老汪不讲武德",
+      "distributor_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos",
       "run_as": "package",
       "install_type": "root",
       "is_docker": false,
@@ -491,8 +492,8 @@
           "packages": {
             "arm": {
               "download_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos/releases/download/v1.15.2/wb2api-panel_1.15.2_arm.fpk",
-              "size": 9917860,
-              "sha256": "82b550c7dcfcb9cc3e19f45f1d60b7ecfbd6895fcbb0db0152c2c937d7a1cb76"
+              "size": 9917902,
+              "sha256": "8ecd465f49ed790c54abf5c8f57523e241b4b7fdfd89788dadcb620bf613df73"
             }
           },
           "os_min_version": "1.1.8"
