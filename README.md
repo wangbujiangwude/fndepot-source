@@ -6,10 +6,10 @@
 | --- | --- | --- | --- | --- | --- |
 | `oesp-fanctl` | OESP风扇助手 | `arm` | 系统工具、硬件驱动 | `1.15` ~ `1.16`（2 版） | 2 个（`arm`） |
 | `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.0`（17 版） | 51 个（`all` / `x86` / `arm`） |
-| `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2`（1 版） | 1 个（`arm`） |
+| `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2` ~ `1.15.3`（2 版） | 2 个（`arm`） |
 | `zram-manager` | 内存压缩 | `arm` | 系统工具 | `1.1.0` ~ `1.2.1`（3 版） | 3 个（`arm`） |
 
-合计 57 个安装包，`fnpack.json` 约 27KB。
+合计 58 个安装包，`fnpack.json` 约 28KB。
 
 - **OESP风扇助手**：为 OES Plus（Amlogic S922X）刷 fnOS 打造的 GPIO 直控温控风扇工具，仅 ARM64 / OES Plus 可用，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏。
 - **IP 动态感知**：6 类访问与扫描日志的可视化观测应用，只观测、不封禁、不改防火墙。上游同时发布 `all`、`x86`、`arm` 三个包，正好对应 V2 的架构选择顺序 `packages.[当前架构] -> packages.all`：x86 / ARM 设备优先取专用包，`all` 作为通用回退。

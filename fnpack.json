@@ -497,6 +497,18 @@
             }
           },
           "os_min_version": "1.1.8"
+        },
+        "1.15.3": {
+          "changelog": "同步上游 Qoder/Trae 协议",
+          "updated_at": "2026-12-16T15:28:20+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/wangbujiangwude/wb2api-panel-fnos/releases/download/v1.15.3/wb2api-panel_1.15.3_arm.fpk",
+              "size": 9919778,
+              "sha256": "9e2fd17559578ab1df67a06263120272e8fbfb7340b12973414daa2cd6be09ed"
+            }
+          },
+          "os_min_version": "1.1.8"
         }
       }
     },
