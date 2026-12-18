@@ -5,16 +5,16 @@
 | appname | 应用 | 平台 | 分类 | 版本范围 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
 | `oesp-fanctl` | OESP风扇助手 | `arm` | 系统工具、硬件驱动 | `1.15` ~ `1.16`（2 版） | 2 个（`arm`） |
-| `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.0`（17 版） | 51 个（`all` / `x86` / `arm`） |
+| `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.2`（18 版） | 52 个（`all` / `x86` / `arm`） |
 | `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2` ~ `1.15.3`（2 版） | 2 个（`arm`） |
-| `zram-manager` | 内存压缩 | `arm` | 系统工具 | `1.1.0` ~ `1.2.1`（3 版） | 3 个（`arm`） |
+| `zram-manager` | 内存压缩 | `arm` | 系统工具 | `1.1.0` ~ `1.3.0`（4 版） | 4 个（`arm`） |
 
-合计 58 个安装包，`fnpack.json` 约 28KB。
+合计 60 个安装包，`fnpack.json` 约 29KB。
 
 - **OESP风扇助手**：为 OES Plus（Amlogic S922X）刷 fnOS 打造的 GPIO 直控温控风扇工具，仅 ARM64 / OES Plus 可用，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏。
 - **IP 动态感知**：6 类访问与扫描日志的可视化观测应用，只观测、不封禁、不改防火墙。上游同时发布 `all`、`x86`、`arm` 三个包，正好对应 V2 的架构选择顺序 `packages.[当前架构] -> packages.all`：x86 / ARM 设备优先取专用包，`all` 作为通用回退。
 - **WorkBuddy2API 面板**：把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，官方 ARM64 单文件二进制原样内置。只有 `arm` 包，x86 设备上客户端会自动隐藏；FPK 发布在独立仓库 `wb2api-panel-fnos`，图标与预览图仍随本源仓库发布。
-- **内存压缩**：给飞牛 NAS 用的图形化 zram 内存压缩管理应用，一键开启 / 关闭压缩内存，可调大小、算法与 zstd 等级；压缩比与已节省内存合并 zswap 与 zram 真实数据统计。开发者与发布者均为老汪不讲武德（GitHub 仓库 / 哔哩哔哩），应用详情页附企鹅群与公众号二维码。**目前仅支持 ARM64（aarch64），需 fnOS 1.1.8 及以上**，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏；FPK 仅发布安装包、不公开源码，发布在独立仓库 `zram-manager-fnos`。
+- **内存压缩**：给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用，支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调大小、算法与 zstd 等级；压缩比与已节省内存合并 zswap 与 zram 真实数据统计。开发者与发布者均为老汪不讲武德（GitHub 仓库 / 哔哩哔哩），应用详情页附企鹅群与公众号二维码。**目前仅支持 ARM64（aarch64），需 fnOS 1.1.8 及以上**，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏；FPK 仅发布安装包、不公开源码，发布在独立仓库 `zram-manager-fnos`。
 
 > 外部源由用户自行添加，仅在本地客户端生效；FnDepot 不对外部源的应用代码、安装包安全性或运行稳定性做审核、担保或背书。
 
@@ -96,7 +96,7 @@ fndepot-source/
 
 ## 中文简介与预览图
 
-**简介**：`display_name`、`desc` 全部为中文基础字段，`desc` 支持 HTML（`<br>` 分段、`<b>` 强调、`<a>` 链接与 `<img>` 图片，客户端会清理危险内容；简介图片不用于应用卡片）。IP 动态感知简介末尾按要求加了一行 `企鹅群：1132993836`；内存压缩 1.2.x 的简介与 FPK `manifest` 对齐，附企鹅群、公众号、GitHub / 哔哩哔哩链接与公众号二维码。
+**简介**：`display_name`、`desc` 全部为中文基础字段，`desc` 支持 HTML（`<br>` 分段、`<b>` 强调、`<a>` 链接与 `<img>` 图片，客户端会清理危险内容；简介图片不用于应用卡片）。IP 动态感知简介末尾按要求加了一行 `企鹅群：1132993836`；内存压缩 1.3 的简介与 FPK `manifest` 对齐，附企鹅群、公众号、GitHub / 哔哩哔哩链接与公众号二维码。
 
 **为什么不给 `i18n`**：V2 的回退顺序是「精确语言 → 同语系候选 → `en-US` → `zh-CN` → 基础字段」，`en-US` 排在基础字段之前。此前源里提供了 `en-US` 英文文案，导致中文系统的客户端也命中英文，应用名和简介显示成英文。现在移除全部 `i18n` 分支，任何语言环境最终都回退到中文基础字段；基础字段仍按规范完整填写。
 
@@ -110,10 +110,10 @@ fndepot-source/
 | `ipsense-2.png` | 访问统计与排名、五张分析卡、实时访问事件与趋势图 | 上游离线预览页渲染 |
 | `wb2api-panel-1.png` | 账号池总览（状态卡、积分到期提醒、账号卡片） | 上游 `docs/images/hero-light.webp` |
 | `wb2api-panel-2.png` | 用量分析（Token 时序图、用量明细表） | 上游 `docs/images/usage.webp` |
-| `zram-manager-1.png` | 运行中总览（压缩比、已节省、压缩引擎、当前生效配置） | 上游 `docs/preview-1.png` |
-| `zram-manager-2.png` | 选择 zstd 算法与压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19） | 上游 `docs/preview-2.png` |
+| `zram-manager-1.png` | 内存 + 磁盘后备模式（存储模式卡片、交换区用量、配置与小知识） | 上游 `docs/preview-1.png` |
+| `zram-manager-2.png` | 仅磁盘模式（关闭 zram 与 zswap，换出页直写磁盘 swapfile） | 上游 `docs/preview-2.png` |
 
-IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带的 `tools/make_preview.py` 把**真实前端首页（`index.html` + `style.css` + `app.js`）与模拟数据**打包成离线预览页，再由本机 Chrome 无头渲染截图、按自然区块边界裁切得到。WorkBuddy2API 面板的两张直接取上游官方界面截图 `docs/images/*.webp`，等比转成 1200px 宽 PNG。客户端最多读取前 8 张预览图，单张建议 < 2MB；本源 6 张合计约 2.4MB。
+IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带的 `tools/make_preview.py` 把**真实前端首页（`index.html` + `style.css` + `app.js`）与模拟数据**打包成离线预览页，再由本机 Chrome 无头渲染截图、按自然区块边界裁切得到。WorkBuddy2API 面板的两张直接取上游官方界面截图 `docs/images/*.webp`，等比转成 1200px 宽 PNG。客户端最多读取前 8 张预览图，单张建议 < 2MB；本源 8 张合计约 3.7MB。
 
 ## 字段取值依据
 

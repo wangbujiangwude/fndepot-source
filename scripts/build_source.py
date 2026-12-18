@@ -148,11 +148,15 @@ APPS = {
         "repo": "zram-manager-fnos",
         "display_name": "内存压缩",
         "desc": (
-            "给飞牛 NAS 用的图形化内存压缩（zram）管理应用：一键开启 / 关闭压缩内存，"
-            "可调压缩大小、算法与 zstd 等级，自动开机自启，用压缩内存给 NAS 扩容。<br>"
+            "给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用："
+            "支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，"
+            "可调压缩大小、算法与 zstd 等级，自动开机自启。<br>"
+            "内存优先时 zswap(zstd) → zram → 磁盘 swapfile 三级依次兜底；"
+            "仅磁盘模式可关闭 zswap，换出页直写硬盘几乎不占内存（适合 SSD 寿命充足、内存很小的用户）。<br>"
             "压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，"
             "zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>"
-            "更改大小或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM。<br>"
+            "更改大小、切换模式或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM；"
+            "磁盘 swapfile 至少预留 10 GB 安全空间。<br>"
             "<b>⚠️ 目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。<br>"
             "企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>"
             'GitHub：<a href="https://github.com/wangbujiangwude/zram-manager-fnos" target="_blank">'
