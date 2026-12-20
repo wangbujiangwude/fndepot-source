@@ -133,7 +133,8 @@ def check_manifest(appname: str, repo: str, latest: str) -> None:
     for line in text.splitlines():
         if "=" in line:
             k, v = line.split("=", 1)
-            kv[k.strip()] = v.strip()
+            # 兼容 key="value" 与 key = value 两种 manifest 写法
+            kv[k.strip()] = v.strip().strip('"')
     if kv.get("appname") != appname:
         err(f"{appname}: 上游 manifest 的 appname={kv.get('appname')!r} 与源键名不一致")
     if kv.get("version") and kv["version"] != latest:

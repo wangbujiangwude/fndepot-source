@@ -1,6 +1,6 @@
 # 老汪的飞牛应用源 · FnDepot 外部应用源 V2
 
-按 [EWEDLCM/FnDepot「外部应用源 V2 编写说明」](https://github.com/EWEDLCM/FnDepot) 编写，收录四个飞牛 fnOS 原生应用。**保留全部历史版本，简介统一为中文，各配 2 张真实软件界面预览图。**
+按 [EWEDLCM/FnDepot「外部应用源 V2 编写说明」](https://github.com/EWEDLCM/FnDepot) 编写，收录五个飞牛 fnOS 原生应用。**保留全部历史版本，简介统一为中文，各配 2 张真实软件界面预览图。**
 
 | appname | 应用 | 平台 | 分类 | 版本范围 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
@@ -8,13 +8,16 @@
 | `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.2`（18 版） | 52 个（`all` / `x86` / `arm`） |
 | `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2` ~ `1.15.3`（2 版） | 2 个（`arm`） |
 | `zram-manager` | 内存压缩 | `arm` | 系统工具 | `1.1.0` ~ `1.3.0`（4 版） | 4 个（`arm`） |
+| `oes.g12b-hwaccel-oesp` | OESP 编解码加速 | `arm` | 硬件驱动、影音娱乐 | `1.1.26`（1 版） | 1 个（`arm`） |
 
-合计 60 个安装包，`fnpack.json` 约 29KB。
+合计 61 个安装包，`fnpack.json` 约 36KB。
 
 - **OESP风扇助手**：为 OES Plus（Amlogic S922X）刷 fnOS 打造的 GPIO 直控温控风扇工具，仅 ARM64 / OES Plus 可用，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏。
 - **IP 动态感知**：6 类访问与扫描日志的可视化观测应用，只观测、不封禁、不改防火墙。上游同时发布 `all`、`x86`、`arm` 三个包，正好对应 V2 的架构选择顺序 `packages.[当前架构] -> packages.all`：x86 / ARM 设备优先取专用包，`all` 作为通用回退。
 - **WorkBuddy2API 面板**：把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，官方 ARM64 单文件二进制原样内置。只有 `arm` 包，x86 设备上客户端会自动隐藏；FPK 发布在独立仓库 `wb2api-panel-fnos`，图标与预览图仍随本源仓库发布。
 - **内存压缩**：给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用，支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调大小、算法与 zstd 等级；压缩比与已节省内存合并 zswap 与 zram 真实数据统计。开发者与发布者均为老汪不讲武德（GitHub 仓库 / 哔哩哔哩），应用详情页附企鹅群与公众号二维码。**目前仅支持 ARM64（aarch64），需 fnOS 1.1.8 及以上**，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏；FPK 仅发布安装包、不公开源码，发布在独立仓库 `zram-manager-fnos`。
+
+- **OESP 编解码加速**：为 OES Plus（Amlogic S922X / G12B）刷飞牛 fnOS 打造的硬件编解码加速包，一个包装完全部：厂商 VPU 硬解 `/dev/video26` + HCODEC 硬编 `/dev/video0` + Mali-G52 Vulkan 缩放与 HDR10→SDR 色调映射，带蓝白紫状态面板与 46 项全只读硬件全通检测。仅支持 OES Plus（ARM64）+ fnOS 1.2.1202 / 内核 6.18.18.c1278-trim，因此 `platform` 限定为 `arm`；FPK 发布在独立仓库 `oes-g12b-hwaccel-oesp`（仅发布安装包，不含源码）。
 
 > 外部源由用户自行添加，仅在本地客户端生效；FnDepot 不对外部源的应用代码、安装包安全性或运行稳定性做审核、担保或背书。
 
@@ -74,6 +77,7 @@ fndepot-source/
 │   ├── ipsense.png                  # 图标
 │   ├── wb2api-panel.png             # 图标
 │   ├── zram-manager.png             # 图标
+│   ├── oesp-hwaccel.png              # 图标（OESP 编解码加速）
 │   └── preview/                     # 应用预览图（每个应用 2 张）
 │       ├── oesp-fanctl-1.png
 │       ├── oesp-fanctl-2.png
@@ -83,6 +87,8 @@ fndepot-source/
 │       ├── wb2api-panel-2.png
 │       ├── zram-manager-1.png
 │       └── zram-manager-2.png
+│       ├── oesp-hwaccel-1.png
+│       └── oesp-hwaccel-2.png
 └── scripts/
     ├── build_source.py              # 从 GitHub Releases 自动重建 fnpack.json
     ├── verify_source.py             # 发布前校验
@@ -112,6 +118,8 @@ fndepot-source/
 | `wb2api-panel-2.png` | 用量分析（Token 时序图、用量明细表） | 上游 `docs/images/usage.webp` |
 | `zram-manager-1.png` | 内存 + 磁盘后备模式（存储模式卡片、交换区用量、配置与小知识） | 上游 `docs/preview-1.png` |
 | `zram-manager-2.png` | 仅磁盘模式（关闭 zram 与 zswap，换出页直写磁盘 swapfile） | 上游 `docs/preview-2.png` |
+| `oesp-hwaccel-1.png` | 运行状态面板（CPU / 内存 / GPU / VPU 实时监视 + 硬件全通检测入口） | 设备 `:9099` 实拍 |
+| `oesp-hwaccel-2.png` | 硬件全通检测结果（全通：通过 46 / 提示 0 / 异常 0） | 设备 `:9099` 实拍 |
 
 IP 动态感知上游仓库里没有现成界面截图，因此用仓库自带的 `tools/make_preview.py` 把**真实前端首页（`index.html` + `style.css` + `app.js`）与模拟数据**打包成离线预览页，再由本机 Chrome 无头渲染截图、按自然区块边界裁切得到。WorkBuddy2API 面板的两张直接取上游官方界面截图 `docs/images/*.webp`，等比转成 1200px 宽 PNG。客户端最多读取前 8 张预览图，单张建议 < 2MB；本源 8 张合计约 3.7MB。
 
