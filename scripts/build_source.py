@@ -160,8 +160,11 @@ APPS = {
             "磁盘 swapfile 至少预留 10 GB 安全空间。<br>"
             "运行趋势曲线（1 小时～7 天）与交换区 ≥90% 满载提示；告警推送到企业微信 / 飞书 / 钉钉 / ntfy / Bark；"
             "一键健康诊断与报告复制；磁盘 swapfile 可自选存储卷；删除支持覆写擦除。<br>"
-            "高级设置：可调 zswap 池上限 / 接受阈值 / 压缩算法（重启自动重放），"
-            "以及实验性 zram 回写（冷页回写到磁盘后备文件，腾出内存空间）。<br>"
+            "高级设置：可调 swappiness 与 zswap 池上限 / 接受阈值 / 压缩算法（重启自动重放），"
+            "以及实验性 zram 回写（冷页回写到磁盘后备文件，支持立即回写一次）。<br>"
+            "新增第二个磁盘 swapfile 多卷并行、进程 Swap 排行、配置快照与一键回滚、"
+            "告警恢复通知 / 每日摘要 / 静默时段、自动调优建议、配置导出导入、"
+            "API Token + Prometheus 指标导出与 SSE 实时推送。<br>"
             "<b>x86_64 与 ARM64 飞牛 NAS 通用</b>（纯脚本实现），需 fnOS 1.1.8 及以上。<br>"
             "企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>"
             'GitHub：<a href="https://github.com/wangbujiangwude/zram-manager-fnos" target="_blank">'
