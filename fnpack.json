@@ -526,9 +526,9 @@
     },
     "zram-manager": {
       "display_name": "内存压缩",
-      "desc": "给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用：支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调压缩大小、算法与 zstd 等级，自动开机自启。<br>内存优先时 zswap(zstd) → zram → 磁盘 swapfile 三级依次兜底；仅磁盘模式可关闭 zswap，换出页直写硬盘几乎不占内存（适合 SSD 寿命充足、内存很小的用户）。<br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>更改大小、切换模式或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM；磁盘 swapfile 至少预留 10 GB 安全空间。<br><b>⚠️ 目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。<br>企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>GitHub：<a href=\"https://github.com/wangbujiangwude/zram-manager-fnos\" target=\"_blank\">wangbujiangwude/zram-manager-fnos</a><br>哔哩哔哩：<a href=\"https://space.bilibili.com/493481214\" target=\"_blank\">space.bilibili.com/493481214</a><br><img src=\"https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/docs/wechat-qr.png\" alt=\"微信公众号 · 老汪巨靠谱\" width=\"720\" height=\"263\">",
+      "desc": "给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用：支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调压缩大小、算法与 zstd 等级，自动开机自启。<br>内存优先时 zswap(zstd) → zram → 磁盘 swapfile 三级依次兜底；仅磁盘模式可关闭 zswap，换出页直写硬盘几乎不占内存（适合 SSD 寿命充足、内存很小的用户）。<br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>更改大小、切换模式或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM；磁盘 swapfile 至少预留 10 GB 安全空间。<br>运行趋势曲线（1 小时～7 天）与交换区 ≥90% 满载提示；告警推送到企业微信 / 飞书 / 钉钉 / ntfy / Bark；一键健康诊断与报告复制；磁盘 swapfile 可自选存储卷；删除支持覆写擦除。<br>高级设置：可调 zswap 池上限 / 接受阈值 / 压缩算法（重启自动重放），以及实验性 zram 回写（冷页回写到磁盘后备文件，腾出内存空间）。<br><b>x86_64 与 ARM64 飞牛 NAS 通用</b>（纯脚本实现），需 fnOS 1.1.8 及以上。<br>企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>GitHub：<a href=\"https://github.com/wangbujiangwude/zram-manager-fnos\" target=\"_blank\">wangbujiangwude/zram-manager-fnos</a><br>哔哩哔哩：<a href=\"https://space.bilibili.com/493481214\" target=\"_blank\">space.bilibili.com/493481214</a><br><img src=\"https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/docs/wechat-qr.png\" alt=\"微信公众号 · 老汪巨靠谱\" width=\"720\" height=\"263\">",
       "platform": [
-        "arm"
+        "all"
       ],
       "categories": [
         "系统工具"
@@ -594,6 +594,18 @@
               "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.3.0/zram-manager_1.3.0_arm.fpk",
               "size": 88010,
               "sha256": "ff9bc7cd062e05c928a28fe7576b0fd7c8803fea2d11f53f872a92c066ea4fc5"
+            }
+          },
+          "os_min_version": "1.1.8"
+        },
+        "1.5.0": {
+          "changelog": "趋势告警 / 健康诊断 / 高级设置（支持 x86_64 与 ARM64）",
+          "updated_at": "2026-12-21T21:40:36+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.5.0/zram-manager_1.5.0_all.fpk",
+              "size": 114869,
+              "sha256": "a6c65049095bce35c3ca52d26c97c130bf240e600ec1ea6b2808f3d6c63fd8a6"
             }
           },
           "os_min_version": "1.1.8"

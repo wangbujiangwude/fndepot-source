@@ -7,7 +7,7 @@
   - wangbujiangwude/oesp-fanctl   （OESP 风扇助手，仅 arm 包）
   - wangbujiangwude/ipsense-fnos  （IP 动态感知，all / x86 / arm 三包）
   - wangbujiangwude/wb2api-panel-fnos （WorkBuddy2API 面板，仅 arm 包）
-  - wangbujiangwude/zram-manager-fnos （内存压缩，仅 arm 包）
+  - wangbujiangwude/zram-manager-fnos （内存压缩，all 包，ARM64 / x86_64 通用）
   - wangbujiangwude/oes-g12b-hwaccel-oesp （OESP 编解码加速，仅 arm 包）
 
 版本号取自 FPK 文件名（与 FPK manifest 内的 version 保持一致），
@@ -158,7 +158,11 @@ APPS = {
             "zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>"
             "更改大小、切换模式或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM；"
             "磁盘 swapfile 至少预留 10 GB 安全空间。<br>"
-            "<b>⚠️ 目前仅支持 ARM64（aarch64）飞牛 NAS</b>，需 fnOS 1.1.8 及以上；x86 暂不支持。<br>"
+            "运行趋势曲线（1 小时～7 天）与交换区 ≥90% 满载提示；告警推送到企业微信 / 飞书 / 钉钉 / ntfy / Bark；"
+            "一键健康诊断与报告复制；磁盘 swapfile 可自选存储卷；删除支持覆写擦除。<br>"
+            "高级设置：可调 zswap 池上限 / 接受阈值 / 压缩算法（重启自动重放），"
+            "以及实验性 zram 回写（冷页回写到磁盘后备文件，腾出内存空间）。<br>"
+            "<b>x86_64 与 ARM64 飞牛 NAS 通用</b>（纯脚本实现），需 fnOS 1.1.8 及以上。<br>"
             "企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>"
             'GitHub：<a href="https://github.com/wangbujiangwude/zram-manager-fnos" target="_blank">'
             "wangbujiangwude/zram-manager-fnos</a><br>"
@@ -167,7 +171,7 @@ APPS = {
             '<img src="https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/docs/wechat-qr.png" '
             'alt="微信公众号 · 老汪巨靠谱" width="720" height="263">'
         ),
-        "platform": ["arm"],
+        "platform": ["all"],
         "categories": ["系统工具"],
         "icon_url": "./assets/zram-manager.png",
         "preview_urls": [
@@ -184,7 +188,7 @@ APPS = {
         "install_type": "root",
         "is_docker": False,
         "service_port": "",
-        # FPK manifest: os_min_version = 1.1.8 / platform = arm
+        # FPK manifest: os_min_version = 1.1.8 / platform = all
         "os_min_version": "1.1.8",
     },
     "oes.g12b-hwaccel-oesp": {
