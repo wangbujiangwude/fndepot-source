@@ -8,16 +8,16 @@
 | `ipsense` | IP 动态感知 | `all` | 系统工具 | `1.1.14` ~ `2.0.2`（18 版） | 52 个（`all` / `x86` / `arm`） |
 | `wb2api-panel` | WorkBuddy2API 面板 | `arm` | AI赋能、编程开发 | `1.15.2` ~ `1.15.3`（2 版） | 2 个（`arm`） |
 | `zram-manager` | 内存压缩 | `all` | 系统工具 | `1.1.0` ~ `1.6.0`（6 版） | 6 个（`arm`×4、`all`×2） |
-| `oes.g12b-hwaccel-oesp` | OESP 编解码加速 | `arm` | 硬件驱动、影音娱乐 | `1.1.26` ~ `1.1.28`（2 版） | 2 个（`arm`） |
+| `oes.g12b-hwaccel-oesp` | OESP 编解码加速 | `arm` | 硬件驱动、影音娱乐 | `1.1.26` ~ `1.1.29`（3 版） | 3 个（`arm`） |
 
-合计 64 个安装包，`fnpack.json` 约 40KB。
+合计 65 个安装包，`fnpack.json` 约 41KB。
 
 - **OESP风扇助手**：为 OES Plus（Amlogic S922X）刷 fnOS 打造的 GPIO 直控温控风扇工具，仅 ARM64 / OES Plus 可用，因此 `platform` 限定为 `arm`，x86 设备上客户端会自动隐藏。
 - **IP 动态感知**：6 类访问与扫描日志的可视化观测应用，只观测、不封禁、不改防火墙。上游同时发布 `all`、`x86`、`arm` 三个包，正好对应 V2 的架构选择顺序 `packages.[当前架构] -> packages.all`：x86 / ARM 设备优先取专用包，`all` 作为通用回退。
 - **WorkBuddy2API 面板**：把 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，官方 ARM64 单文件二进制原样内置。只有 `arm` 包，x86 设备上客户端会自动隐藏；FPK 发布在独立仓库 `wb2api-panel-fnos`，图标与预览图仍随本源仓库发布。
 - **内存压缩**：给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用，支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调大小、算法与 zstd 等级；压缩比与已节省内存合并 zswap 与 zram 真实数据统计。开发者与发布者均为老汪不讲武德（GitHub 仓库 / 哔哩哔哩），应用详情页附企鹅群与公众号二维码。1.4 起新增运行趋势、告警推送、一键健康诊断、swapfile 选卷与覆写擦除，1.5 起新增 zswap 参数与实验性 zram 回写等高级设置，1.6 起新增 swappiness、进程 Swap 排行、配置快照回滚、调优建议、第二个 swapfile、配置导出导入、指标导出与 SSE 实时推送。**支持 ARM64（aarch64）与 x86_64，需 fnOS 1.1.8 及以上**：1.5.0 起为纯脚本实现的 `all` 通用包（早期 1.1~1.3 仅 `arm` 包）；FPK 仅发布安装包、不公开源码，发布在独立仓库 `zram-manager-fnos`。
 
-- **OESP 编解码加速**：为 OES Plus（Amlogic S922X / G12B）刷飞牛 fnOS 打造的硬件编解码加速包，一个包装完全部：厂商 VPU 硬解 `/dev/video26` + HCODEC 硬编 `/dev/video0` + Mali-G52 Vulkan 缩放与 HDR10→SDR 色调映射，带蓝白紫状态面板与 46 项全只读硬件全通检测。仅支持 OES Plus（ARM64）+ fnOS 1.2.1202 / 内核 6.18.18.c1278-trim，因此 `platform` 限定为 `arm`；FPK 发布在独立仓库 `oes-g12b-hwaccel-oesp`（仅发布安装包，不含源码）。
+- **OESP 编解码加速**：为 OES Plus（Amlogic S922X / G12B）刷飞牛 fnOS 打造的硬件编解码加速包，一个包装完全部：厂商 VPU 硬解 `/dev/video26` + HCODEC 硬编 `/dev/video0` + Mali-G52 Vulkan 缩放与 HDR10→SDR 色调映射，带蓝白紫状态面板与 46 项全只读硬件全通检测。最新 1.1.29 同步上游 v6.3.8：编码内核模块升级 v5.0.1（零拷贝 DMABUF mmap 引用配对 + 两平面 NV12M，修复会话拆建内核 Oops），硬件检测改取 mediasrv `MainPID` 并按 `/proc/<pid>/maps` 实测注入链。仅支持 OES Plus（ARM64）+ fnOS 1.2.1202 / 内核 6.18.18.c1278-trim，因此 `platform` 限定为 `arm`；FPK 发布在独立仓库 `oes-g12b-hwaccel-oesp`（仅发布安装包，不含源码）。
 
 > 外部源由用户自行添加，仅在本地客户端生效；FnDepot 不对外部源的应用代码、安装包安全性或运行稳定性做审核、担保或背书。
 
