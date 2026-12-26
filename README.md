@@ -195,6 +195,8 @@ python scripts/purge_cdn.py --check
 
 `--check-urls` 的兜底：本机代理的 `github.com` 隧道偶发 `502` 时，HEAD 失败的下载地址会再用 GitHub API 的 Release 资产清单核对 URL / `size` / `sha256`，页面类 URL 则核对仓库存在性；一致即视为有效，并在输出里标注「API 资产核对一致」，避免把网络抖动误判成源写错。
 
+> 客户端要求 `display_name` / `desc` 必须是**非空字符串**：写成列表或忘了删字符串尾逗号（Python 里会变成元组、JSON 里变成数组）会被判成「缺少必填字段 `<app>.desc`」。`verify_source.py` 已加这条类型检查。
+
 手工复核命令（Git Bash / Linux）：
 
 ```bash
