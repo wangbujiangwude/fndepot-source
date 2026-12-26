@@ -257,6 +257,10 @@ def main() -> int:
         for k in ("display_name", "desc", "platform", "categories", "icon_url", "run_as", "install_type", "is_docker"):
             if k not in app:
                 err(f"{w}: 缺少必填字段 {k}")
+        # 客户端要求 display_name / desc 必须是非空字符串（列表/元组会被判为缺少必填字段）
+        for k in ("display_name", "desc"):
+            if k in app and (not isinstance(app[k], str) or not app[k].strip()):
+                err(f"{w}.{k}: 必须是非空字符串，实际为 {type(app[k]).__name__}")
         # platform
         pl = app.get("platform")
         pl = [pl] if isinstance(pl, str) else pl
