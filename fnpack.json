@@ -633,6 +633,18 @@
             }
           },
           "os_min_version": "1.1.8"
+        },
+        "1.7.1": {
+          "changelog": "恢复经典界面（1.7 功能保留）",
+          "updated_at": "2026-12-30T20:22:10+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.7.1/zram-manager_1.7.1_all.fpk",
+              "size": 142211,
+              "sha256": "e0d348f650fb4fa09845386f02069386fadf84d5cc43253a588acbe40b00a4af"
+            }
+          },
+          "os_min_version": "1.1.8"
         }
       }
     },
