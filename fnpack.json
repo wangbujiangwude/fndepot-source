@@ -621,6 +621,18 @@
             }
           },
           "os_min_version": "1.1.8"
+        },
+        "1.7.0": {
+          "changelog": "自动回退 + PSI/OOM 留痕 + 容器排行",
+          "updated_at": "2026-12-30T19:15:38+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/wangbujiangwude/zram-manager-fnos/releases/download/v1.7.0/zram-manager_1.7.0_all.fpk",
+              "size": 138110,
+              "sha256": "c2420eac50d517daedfbbcc2da86c7ef02ce3f763894d3cecc04f91eec244333"
+            }
+          },
+          "os_min_version": "1.1.8"
         }
       }
     },
